@@ -4,28 +4,16 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -40,165 +28,140 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun GrocerySaleScreen() {
-    var compute by remember { mutableStateOf(true) }
 
-    val bgColor = if (compute) Color(0xFFFFEBEE) else Color.White
+    var item1 by remember { mutableStateOf("") }
+    var item2 by remember { mutableStateOf("") }
+    var item3 by remember { mutableStateOf("") }
+
+    var subtotal by remember { mutableStateOf(0.0) }
+    var tax by remember { mutableStateOf(0.0) }
+    var total by remember { mutableStateOf(0.0) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(bgColor)
+            .background(Color(0xFF8AAED8)) // Changed from pink (0xFFD88A9A) to blue
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(modifier = Modifier.height(20.dp))
 
+        Spacer(modifier = Modifier.height(40.dp))
 
-
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Row(verticalAlignment = Alignment.CenterVertically) {
-
-
-
-        }
-
-        Spacer(modifier = Modifier.height(35.dp))
-
-        // Item 1 - Apples
-        Row(
-            modifier = Modifier.padding(start = 40.dp)
-        ) {
-
-
-            Spacer(modifier = Modifier.width(10.dp))
-            Column {
-                Text(
-                    text = "Fresh Apples",
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
-                )
-                if (compute) {
-                    Text(
-                        text = "$2.99/lb",
-                        fontSize = 19.sp,
-                        color = Color.Red,
-                        fontWeight = FontWeight.Bold
-                    )
-                } else {
-                    Text(
-                        text = "$4.99/lb",
-                        fontSize = 19.sp,
-                        color = Color.Gray
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        // Item 2 - Milk
-        Row(
-            modifier = Modifier.padding(end = 50.dp)
-        ) {
-            Column {
-                Text(
-                    text = "Whole Milk",
-                    fontSize = 20.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
-                )
-                if (compute) {
-                    Text(
-                        text = "$3.49",
-                        fontSize = 18.sp,
-                        color = Color.Red,
-                        fontWeight = FontWeight.Bold
-                    )
-                } else {
-                    Text(
-                        text = "$4.79",
-                        fontSize = 18.sp,
-                        color = Color.Gray
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.width(25.dp))
-
-        }
-
-        Spacer(modifier = Modifier.height(32.dp))
-
-        // Item 3 - Bread
-        Row(
-            modifier = Modifier.padding(start = 30.dp)
-        ) {
-
-
-            Spacer(modifier = Modifier.width(18.dp))
-            Column {
-                Text(
-                    text = "White Bread",
-                    fontSize = 21.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
-                )
-                if (compute) {
-                    Text(
-                        text = "$1.99",
-                        fontSize = 17.sp,
-                        color = Color.Red,
-                        fontWeight = FontWeight.Bold
-                    )
-                } else {
-                    Text(
-                        text = "$2.99",
-                        fontSize = 17.sp,
-                        color = Color.Gray
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(50.dp))
-
-
+        // Item 1
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = if (compute) "Taxed Prices" else "Show Regular Prices",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                color = Color.Black,
-                modifier = Modifier.padding(end = 12.dp)
+                text = "Item #1:",
+                fontSize = 32.sp,
+                modifier = Modifier.width(170.dp)
             )
-            Switch(
-                checked = compute,
-                onCheckedChange = { compute = it }
+
+            OutlinedTextField(
+                value = item1,
+                onValueChange = { item1 = it },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.width(160.dp)
             )
         }
 
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(30.dp))
 
-
+        // Item 2
+        Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = "Subtotal: $8.47",
-                fontSize = 16.sp,
-                color = Color.Red,
+                text = "Item #2:",
+                fontSize = 32.sp,
+                modifier = Modifier.width(170.dp)
+            )
+
+            OutlinedTextField(
+                value = item2,
+                onValueChange = { item2 = it },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.width(160.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(30.dp))
+
+        // Item 3
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                text = "Item #3:",
+                fontSize = 32.sp,
+                modifier = Modifier.width(170.dp)
+            )
+
+            OutlinedTextField(
+                value = item3,
+                onValueChange = { item3 = it },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                modifier = Modifier.width(160.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(70.dp))
+
+        // Subtotal
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(text = "Subtotal:", fontSize = 26.sp)
+            Text(text = "$${"%.2f".format(subtotal)}", fontSize = 26.sp)
+        }
+
+        // Tax
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(text = "Tax (6%):", fontSize = 26.sp)
+            Text(text = "$${"%.2f".format(tax)}", fontSize = 26.sp)
+        }
+
+        Spacer(modifier = Modifier.height(25.dp))
+
+        // Total
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text(
+                text = "Total:",
+                fontSize = 28.sp,
                 fontWeight = FontWeight.Bold
             )
             Text(
-                text = "Total: $12.77",
-                fontSize = 16.sp,
-                color = Color.Blue,
-                fontWeight = FontWeight.ExtraBold
-
+                text = "$${"%.2f".format(total)}",
+                fontSize = 28.sp,
+                fontWeight = FontWeight.Bold
             )
+        }
 
+        Spacer(modifier = Modifier.height(60.dp))
 
+        Button(
+            onClick = {
+                val price1 = item1.toDoubleOrNull() ?: 0.0
+                val price2 = item2.toDoubleOrNull() ?: 0.0
+                val price3 = item3.toDoubleOrNull() ?: 0.0
 
+                subtotal = price1 + price2 + price3
+                tax = subtotal * 0.06
+                total = subtotal + tax
+            },
+            shape = RoundedCornerShape(50),
+            modifier = Modifier
+                .width(220.dp)
+                .height(60.dp)
+        ) {
+            Text(
+                text = "Compute",
+                fontSize = 22.sp
+            )
         }
     }
-
-
-
+}
